@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Trend Avcısı</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Trend <span>Avcısı</span></h1>
+  <p>Nişinizi yazın, bugün ne paylaşacağınızı öğrenin.</p>
+</header>
+<main>
+  <details id="ayar" class="kart">
+    <summary>Ayarlar: ücretsiz anahtarlarınız</summary>
+    <p>Bir kez girmeniz yeterli. Anahtarlar yalnızca bu tarayıcıda saklanır ve sadece Google'a gönderilir. Ortak bilgisayarda işiniz bitince silin.</p>
+    <h3>1. YouTube anahtarı</h3>
+    <ol>
+      <li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud'da bir proje oluşturun</a> (kart bilgisi gerekmez).</li>
+      <li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3 sayfasında</a> "Etkinleştir" düğmesine basın.</li>
+      <li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Kimlik bilgileri</a> sayfasında "Kimlik bilgisi oluştur", sonra "API anahtarı" seçin. Kısıtlama olarak "YouTube Data API v3" işaretleyin.</li>
+    </ol>
+    <input id="ytKey" type="password" placeholder="YouTube API anahtarı" autocomplete="off">
+    <h3>2. Gemini (yapay zeka) anahtarı</h3>
+    <ol>
+      <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> sayfasında "Create API key" düğmesine basın.</li>
+      <li>Oluşan anahtarı kopyalayıp buraya yapıştırın.</li>
+    </ol>
+    <input id="gmKey" type="password" placeholder="Gemini API anahtarı" autocomplete="off">
+    <div class="satir"><button id="kaydet">Kaydet ve dene</button><button id="sil" class="ikincil">Anahtarları sil</button></div>
+    <p id="ayarDurum" role="status"></p>
+  </details>
+
+  <form id="form" class="kart">
+    <input id="nis" required maxlength="80" placeholder="Nişiniz: emlak, cilt bakımı, yapay zeka...">
+    <div class="satir">
+      <select id="bolge" aria-label="Ülke">
+        <option value="TR,tr">Türkiye</option><option value="US,en">ABD (İngilizce)</option><option value="GB,en">İngiltere</option><option value="DE,de">Almanya</option>
+      </select>
+      <select id="gun" aria-label="Süre"><option value="7">Son 7 gün</option><option value="1">Son 24 saat</option><option value="30">Son 30 gün</option></select>
+      <select id="tur" aria-label="Video türü"><option value="hepsi">Tüm videolar</option><option value="shorts">Sadece Shorts</option><option value="uzun">Sadece uzun</option></select>
+      <button id="tara">Tara</button>
+    </div>
+    <p id="durum" role="status"></p>
+  </form>
+  <div id="sonuc"></div>
+</main>
+<footer>Veriler YouTube ve Google'dan alınır. Yapay zeka önerilerini paylaşmadan önce kontrol edin.</footer>
+<script src="app.js"></script>
+</body>
+</html>
