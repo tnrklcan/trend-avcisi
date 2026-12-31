@@ -180,7 +180,7 @@ function ciz(s) {
   ].filter(Boolean));
 }
 
-function mesgul(evet, mesaj = '') { $('durum').textContent = mesaj; document.querySelectorAll('#tara,.konu').forEach(b => b.disabled = evet); }
+function mesgul(evet, mesaj = '') { $('durum').textContent = mesaj; $('klak').dataset.durum = evet ? 'kayit' : $('sonuc').childElementCount && !mesaj ? 'mutlu' : 'hazir'; document.querySelectorAll('#tara,.konu').forEach(b => b.disabled = evet); }
 
 $('form').onsubmit = async e => {
   e.preventDefault();

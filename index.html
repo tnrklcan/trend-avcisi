@@ -5,14 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Trend Avcısı</title>
+<meta name="theme-color" content="#F5F5F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='60' fill='%230B0B0F'/%3E%3Cg fill='%23FFFFFF'%3E%3Cpath d='M36 97 C31 98 26 95 25 90 L20 66 C18 57 23 49 32 47 L70 40 L58 91 Z'/%3E%3Cpath d='M84 37 L126 29 L114 80 L72 88 Z'/%3E%3Cpath d='M140 26 L182 18 L170 69 L128 77 Z'/%3E%3Cpath d='M196 15 L207 13 C216 11 225 17 227 26 L231 46 C232 52 229 57 223 58 L184 66 Z'/%3E%3Cpath d='M30 130 C30 115 40 105 55 105 L193 105 C214 105 228 119 228 140 L228 178 C228 216 201 240 163 240 L95 240 C57 240 30 214 30 176 Z'/%3E%3C/g%3E%3Cg fill='%230B0B0F'%3E%3Crect x='116.5' y='142.0' width='23' height='44' rx='11.5' transform='rotate(0 128 164)'/%3E%3Crect x='163.5' y='142.0' width='23' height='44' rx='11.5' transform='rotate(0 175 164)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Trend <span>Avcısı</span></h1>
-  <p>Nişinizi yazın, bugün ne paylaşacağınızı öğrenin.</p>
+  <div class="marka"><svg viewBox="0 0 256 256" aria-hidden="true"><g fill="currentColor"><path d="M36 97 C31 98 26 95 25 90 L20 66 C18 57 23 49 32 47 L70 40 L58 91 Z"/><path d="M84 37 L126 29 L114 80 L72 88 Z"/><path d="M140 26 L182 18 L170 69 L128 77 Z"/><path d="M196 15 L207 13 C216 11 225 17 227 26 L231 46 C232 52 229 57 223 58 L184 66 Z"/><path d="M30 130 C30 115 40 105 55 105 L193 105 C214 105 228 119 228 140 L228 178 C228 216 201 240 163 240 L95 240 C57 240 30 214 30 176 Z"/></g><g fill="#0B0B0F"><rect x="116.5" y="142" width="23" height="44" rx="11.5"/><rect x="163.5" y="142" width="23" height="44" rx="11.5"/></g></svg><span>AI Video Kulübü</span></div>
+  <div class="giris">
+    <div>
+      <p class="ust">Trend Avcısı</p>
+      <h1>Bugün ne<br>paylaşacağınızı bulun.</h1>
+      <p class="alt">Nişinizi yazın. Klak gündemi tarasın, yorumlardan içerik fikri çıkarsın.</p>
+    </div>
+    <svg id="klak" viewBox="0 0 256 256" aria-hidden="true">
+<g fill="#1D1D1F"><path d="M36 97 C31 98 26 95 25 90 L20 66 C18 57 23 49 32 47 L70 40 L58 91 Z"/><path d="M84 37 L126 29 L114 80 L72 88 Z"/><path d="M140 26 L182 18 L170 69 L128 77 Z"/><path d="M196 15 L207 13 C216 11 225 17 227 26 L231 46 C232 52 229 57 223 58 L184 66 Z"/></g><path d="M30 130 C30 115 40 105 55 105 L193 105 C214 105 228 119 228 140 L228 178 C228 216 201 240 163 240 L95 240 C57 240 30 214 30 176 Z" fill="#1D1D1F"/>
+<g class="goz hazir" fill="#fff"><rect x="116.5" y="142" width="23" height="44" rx="11.5"/><rect x="163.5" y="142" width="23" height="44" rx="11.5"/></g>
+<g class="goz kayit" fill="#fff"><circle cx="128" cy="164" r="17"/><circle cx="175" cy="164" r="17"/></g>
+<g class="goz mutlu" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"><path d="M113 171q15-22 30 0"/><path d="M160 171q15-22 30 0"/></g>
+</svg>
+  </div>
 </header>
 <main>
+
+  <form id="form" class="kart">
+    <input id="nis" required maxlength="80" placeholder="Nişiniz: emlak, cilt bakımı, yapay zeka...">
+    <div class="satir">
+      <select id="bolge" aria-label="Ülke">
+        <option value="TR,tr">Türkiye</option><option value="US,en">ABD (İngilizce)</option><option value="GB,en">İngiltere</option><option value="DE,de">Almanya</option>
+      </select>
+      <select id="gun" aria-label="Süre"><option value="7">Son 7 gün</option><option value="1">Son 24 saat</option><option value="30">Son 30 gün</option></select>
+      <select id="tur" aria-label="Video türü"><option value="hepsi">Tüm videolar</option><option value="shorts">Sadece Shorts</option><option value="uzun">Sadece uzun</option></select>
+      <button id="tara">Trendleri tara</button>
+    </div>
+    <p id="durum" role="status"></p>
+  </form>
   <details id="ayar" class="kart">
     <summary>Ayarlar: ücretsiz anahtarlarınız</summary>
     <p>Bir kez girmeniz yeterli. Anahtarlar yalnızca bu tarayıcıda saklanır ve sadece Google'a gönderilir. Ortak bilgisayarda işiniz bitince silin.</p>
@@ -32,19 +61,6 @@
     <div class="satir"><button id="kaydet">Kaydet ve dene</button><button id="sil" class="ikincil">Anahtarları sil</button></div>
     <p id="ayarDurum" role="status"></p>
   </details>
-
-  <form id="form" class="kart">
-    <input id="nis" required maxlength="80" placeholder="Nişiniz: emlak, cilt bakımı, yapay zeka...">
-    <div class="satir">
-      <select id="bolge" aria-label="Ülke">
-        <option value="TR,tr">Türkiye</option><option value="US,en">ABD (İngilizce)</option><option value="GB,en">İngiltere</option><option value="DE,de">Almanya</option>
-      </select>
-      <select id="gun" aria-label="Süre"><option value="7">Son 7 gün</option><option value="1">Son 24 saat</option><option value="30">Son 30 gün</option></select>
-      <select id="tur" aria-label="Video türü"><option value="hepsi">Tüm videolar</option><option value="shorts">Sadece Shorts</option><option value="uzun">Sadece uzun</option></select>
-      <button id="tara">Tara</button>
-    </div>
-    <p id="durum" role="status"></p>
-  </form>
   <div id="sonuc"></div>
 </main>
 <footer>Veriler YouTube ve Google'dan alınır. Yapay zeka önerilerini paylaşmadan önce kontrol edin.</footer>
